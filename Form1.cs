@@ -18,11 +18,7 @@ namespace Forms_TakiLetra
         [DllImport("user32.dll")]
         private static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
 
-<<<<<<< Updated upstream
-        private enum ScreenId { Main, Login, SignUp, Shop, Books }
-=======
-        private enum ScreenId { Main, Login, SignUp, Shop, AdminPanel }
->>>>>>> Stashed changes
+        private enum ScreenId { Main, Login, SignUp, Shop, AdminPanel, Books }
 
         private readonly Dictionary<ScreenId, UserControl> _screens = new Dictionary<ScreenId, UserControl>();
         private ScreenId? _current;

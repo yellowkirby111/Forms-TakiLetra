@@ -8,39 +8,30 @@ namespace Forms_TakiLetra.Controls
     public partial class MainPageControl : UserControl
     {
         public event EventHandler LoginRequested;
-<<<<<<< Updated upstream
         public event EventHandler BooksRequested;
-=======
-        private bool isDarkMode = true; // Modo escuro por padrão
->>>>>>> Stashed changes
+        private bool isDarkMode = true;
 
         public MainPageControl()
         {
             InitializeComponent();
-<<<<<<< Updated upstream
 
-            // Prevent runtime-only code from executing inside the WinForms Designer.
-            // LicenseManager.UsageMode is reliable here (DesignMode is unreliable inside ctor).
+            // Impede que o código de tempo de execução seja executado dentro do Designer do WinForms.
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
                 return;
 
             try
             {
                 btnGoToLogin.Click += (s, e) => LoginRequested?.Invoke(this, EventArgs.Empty);
-                btnsetting.Click += (s, e) => LoginRequested?.Invoke(this, EventArgs.Empty);
-
-                // raise BooksRequested when the Books button is clicked
+                // Modificar o botão de settings para alternar o tema
+                btnsetting.Click += (s, e) => ToggleTheme();
+                // Dispara BooksRequested quando o botão Books é clicado
                 btnbooks.Click += (s, e) => BooksRequested?.Invoke(this, EventArgs.Empty);
             }
             catch (Exception ex)
             {
-                // Swallow exceptions so the designer can load. At runtime these should not occur;
-                // use Debug.WriteLine to help diagnostics without throwing in design-time.
+                // Ignora exceções para que o designer possa carregar.
                 System.Diagnostics.Debug.WriteLine($"MainPageControl ctor suppressed exception: {ex}");
-=======
-            btnGoToLogin.Click += (s, e) => LoginRequested?.Invoke(this, EventArgs.Empty);
-            // Modificar o botão de settings para alternar o tema
-            btnsetting.Click += (s, e) => ToggleTheme();
+            }
         }
 
         /// <summary>
@@ -59,11 +50,11 @@ namespace Forms_TakiLetra.Controls
                 // Modo Escuro (tema atual)
                 this.BackColor = Color.FromArgb(59, 2, 112);
                 lblTitle.ForeColor = Color.FromArgb(255, 241, 241);
-                
+
                 // Botões da barra superior
                 Color darkButtonBg = Color.FromArgb(90, 1, 200);
                 Color lightText = Color.FromArgb(251, 241, 241);
-                
+
                 btnlogo.BackColor = darkButtonBg;
                 btnlogo.ForeColor = lightText;
                 btnbooks.BackColor = darkButtonBg;
@@ -76,7 +67,7 @@ namespace Forms_TakiLetra.Controls
                 btnsetting.ForeColor = lightText;
                 btnacc.BackColor = darkButtonBg;
                 btnacc.ForeColor = lightText;
-                
+
                 // Botão de login
                 btnGoToLogin.BackColor = Color.FromArgb(111, 0, 255);
                 btnGoToLogin.ForeColor = Color.FromArgb(255, 241, 241);
@@ -86,11 +77,11 @@ namespace Forms_TakiLetra.Controls
                 // Modo Claro
                 this.BackColor = Color.White;
                 lblTitle.ForeColor = Color.FromArgb(59, 2, 112);
-                
+
                 // Botões da barra superior
                 Color lightButtonBg = Color.FromArgb(200, 180, 255);
                 Color darkText = Color.FromArgb(59, 2, 112);
-                
+
                 btnlogo.BackColor = lightButtonBg;
                 btnlogo.ForeColor = darkText;
                 btnbooks.BackColor = lightButtonBg;
@@ -103,11 +94,10 @@ namespace Forms_TakiLetra.Controls
                 btnsetting.ForeColor = darkText;
                 btnacc.BackColor = lightButtonBg;
                 btnacc.ForeColor = darkText;
-                
+
                 // Botão de login
                 btnGoToLogin.BackColor = Color.FromArgb(111, 0, 255);
                 btnGoToLogin.ForeColor = Color.White;
->>>>>>> Stashed changes
             }
         }
 
@@ -135,6 +125,8 @@ namespace Forms_TakiLetra.Controls
         {
             //in main page takes to login,maybe subtituite the pfp with the login button
         }
+
+
 
         private void button4_Click(object sender, EventArgs e)
         {

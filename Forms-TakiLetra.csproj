@@ -82,6 +82,9 @@
     <Compile Include="Controls\UserEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Controls\UserEditForm.Designer.cs">
+      <DependentUpon>UserEditForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
