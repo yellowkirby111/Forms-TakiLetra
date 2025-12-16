@@ -137,5 +137,10 @@ namespace Forms_TakiLetra.Controls
         {
 
         }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -18,7 +18,7 @@ namespace Forms_TakiLetra
         [DllImport("user32.dll")]
         private static extern int SendMessage(IntPtr hWnd, int Msg, int wParam, int lParam);
 
-        private enum ScreenId { Main, Login, SignUp, Shop, AdminPanel, Books }
+        private enum ScreenId { Main, Login, SignUp, UserCategorySelection, Books, EBooks, AudioBooks, AdminPanel, AdminBookManagement }
 
         private readonly Dictionary<ScreenId, UserControl> _screens = new Dictionary<ScreenId, UserControl>();
         private ScreenId? _current;
@@ -62,7 +62,7 @@ namespace Forms_TakiLetra
                 {
                     Username = "admin",
                     Password = "1234", // Considere usar hashing para senhas em um aplicativo real
-                    Role = "admin" // Defina o papel como "admin"
+                    Role = "Admin" // Defina o papel como "Admin"
                 });
                 UserData.SaveUsers(users);
             }
@@ -116,7 +116,7 @@ namespace Forms_TakiLetra
                 case ScreenId.Login:
                 {
                     var login = new Controls.LoginPageControl();
-                    login.LoginSucceeded += (s, e) => Navigate(ScreenId.Shop);
+                    login.LoginSucceeded += (s, e) => Navigate(ScreenId.UserCategorySelection);
                     login.AdminLoginSucceeded += (s, e) => Navigate(ScreenId.AdminPanel);
                     login.CancelRequested += (s, e) => Navigate(ScreenId.Main);
                     login.MainPageRequested += (s, e) => Navigate(ScreenId.Main);
@@ -132,32 +132,60 @@ namespace Forms_TakiLetra
                     created = sign;
                     break;
                 }
+                case ScreenId.UserCategorySelection:
+                {
+                    var categorySelection = new Controls.UserCategorySelectionControl();
+                    categorySelection.BooksRequested += (s, e) => Navigate(ScreenId.Books);
+                    categorySelection.EBooksRequested += (s, e) => Navigate(ScreenId.EBooks);
+                    categorySelection.AudioBooksRequested += (s, e) => Navigate(ScreenId.AudioBooks);
+                    categorySelection.LogoutRequested += (s, e) => Navigate(ScreenId.Main);
+                    created = categorySelection;
+                    break;
+                }
                 case ScreenId.Books:
                 {
                     var books = new Controls.books();
-                    books.MainPageRequested += (s, e) => Navigate(ScreenId.Main);
+                    books.MainPageRequested += (s, e) => Navigate(ScreenId.UserCategorySelection);
                     created = books;
                     break;
                 }
-                case ScreenId.Shop:
+                case ScreenId.EBooks:
                 {
-                    var shop = new Controls.ShopPageControl();
-                    shop.LogoutRequested += (s, e) => Navigate(ScreenId.Main);
-                    created = shop;
+                    var ebooks = new Controls.EBooksControl();
+                    ebooks.BackRequested += (s, e) => Navigate(ScreenId.UserCategorySelection);
+                    created = ebooks;
+                    break;
+                }
+                case ScreenId.AudioBooks:
+                {
+                    var audiobooks = new Controls.AudioBooksControl();
+                    audiobooks.BackRequested += (s, e) => Navigate(ScreenId.UserCategorySelection);
+                    created = audiobooks;
                     break;
                 }
                 case ScreenId.AdminPanel:
                 {
                     var admin = new Controls.AdminUserManagementControl();
                     admin.LogoutRequested += (s, e) => Navigate(ScreenId.Main);
+                    admin.BookManagementRequested += (s, e) => Navigate(ScreenId.AdminBookManagement);
                     created = admin;
+                    break;
+                }
+                case ScreenId.AdminBookManagement:
+                {
+                    var bookManagement = new Controls.AdminBookManagementControl();
+                    bookManagement.BackRequested += (s, e) => Navigate(ScreenId.AdminPanel);
+                    created = bookManagement;
                     break;
                 }
                 default:
                 {
-                    var shop = new Controls.ShopPageControl();
-                    shop.LogoutRequested += (s, e) => Navigate(ScreenId.Main);
-                    created = shop;
+                    var categorySelection = new Controls.UserCategorySelectionControl();
+                    categorySelection.BooksRequested += (s, e) => Navigate(ScreenId.Books);
+                    categorySelection.EBooksRequested += (s, e) => Navigate(ScreenId.EBooks);
+                    categorySelection.AudioBooksRequested += (s, e) => Navigate(ScreenId.AudioBooks);
+                    categorySelection.LogoutRequested += (s, e) => Navigate(ScreenId.Main);
+                    created = categorySelection;
                     break;
                 }
             }
