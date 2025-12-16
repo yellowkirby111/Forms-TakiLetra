@@ -83,8 +83,8 @@ namespace Forms_TakiLetra.Controls
             {
                 Location = new Point(50, 120),
                 Size = new Size(900, 280), // Reduzido de 380 para 280
-                BackColor = Color.FromArgb(59, 2, 112),
-                ForeColor = Color.FromArgb(255, 241, 241),
+                BackColor = Color.White, // Fundo branco para contraste
+                ForeColor = Color.Black, // Texto preto por padrão
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
                 MultiSelect = false,
                 AllowUserToAddRows = false,
@@ -94,13 +94,27 @@ namespace Forms_TakiLetra.Controls
                 CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
                 RowHeadersVisible = false,
                 EnableHeadersVisualStyles = false,
-                ScrollBars = ScrollBars.Both
+                ScrollBars = ScrollBars.Both,
+                GridColor = Color.LightGray
             };
             
             // Estilo do cabeçalho
             dataGridViewBooks.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(40, 40, 40);
             dataGridViewBooks.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dataGridViewBooks.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            // Estilo das células padrão (não selecionadas)
+            dataGridViewBooks.DefaultCellStyle.BackColor = Color.White;
+            dataGridViewBooks.DefaultCellStyle.ForeColor = Color.Black;
+            dataGridViewBooks.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+
+            // Estilo das linhas alternadas
+            dataGridViewBooks.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+            dataGridViewBooks.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
+
+            // Estilo das células selecionadas
+            dataGridViewBooks.DefaultCellStyle.SelectionBackColor = Color.FromArgb(59, 2, 112);
+            dataGridViewBooks.DefaultCellStyle.SelectionForeColor = Color.White;
 
             // Botões posicionados abaixo do DataGridView
             int buttonY = 420; // Posição Y dos botões ajustada para ficar abaixo do DataGridView
