@@ -187,35 +187,39 @@ namespace Forms_TakiLetra.Controls
             {
                 var s = parts[i];
 
-                if (stockIndex == -1 && int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var si))
+                // Usar declarações explícitas de variáveis para compatibilidade C# 7.3
+                int tempInt;
+                decimal tempDecimal;
+
+                if (stockIndex == -1 && int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out tempInt))
                 {
                     stockIndex = i;
-                    stockVal = si;
+                    stockVal = tempInt;
                     continue;
                 }
 
                 // Try parse decimal with pt-BR (comma) then invariant (dot)
                 if (priceIndex == -1)
                 {
-                    if (decimal.TryParse(s, NumberStyles.Number, CultureInfo.GetCultureInfo("pt-BR"), out var pd))
+                    if (decimal.TryParse(s, NumberStyles.Number, CultureInfo.GetCultureInfo("pt-BR"), out tempDecimal))
                     {
                         priceIndex = i;
-                        priceVal = pd;
+                        priceVal = tempDecimal;
                         continue;
                     }
-                    if (decimal.TryParse(s.Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out var pd2))
+                    if (decimal.TryParse(s.Replace(',', '.'), NumberStyles.Number, CultureInfo.InvariantCulture, out tempDecimal))
                     {
                         priceIndex = i;
-                        priceVal = pd2;
+                        priceVal = tempDecimal;
                         continue;
                     }
                 }
 
                 // fallback: sometimes stock may be written with no culture parsing (e.g., "37")
-                if (stockIndex == -1 && int.TryParse(s, NumberStyles.Integer, CultureInfo.GetCultureInfo("pt-BR"), out var si2))
+                if (stockIndex == -1 && int.TryParse(s, NumberStyles.Integer, CultureInfo.GetCultureInfo("pt-BR"), out tempInt))
                 {
                     stockIndex = i;
-                    stockVal = si2;
+                    stockVal = tempInt;
                 }
             }
 
@@ -224,17 +228,21 @@ namespace Forms_TakiLetra.Controls
             for (int i = 0; i < parts.Length; i++)
             {
                 if (i == stockIndex || i == priceIndex) continue;
-                // treat entries that are clearly numeric as skipped
-                if (int.TryParse(parts[i], out _) || decimal.TryParse(parts[i].Replace(',', '.'), out _)) continue;
+                // Usar declarações explícitas para compatibilidade C# 7.3
+                int discardInt;
+                decimal discardDecimal;
+                if (int.TryParse(parts[i], out discardInt) || decimal.TryParse(parts[i].Replace(',', '.'), out discardDecimal)) continue;
                 textParts.Add(parts[i]);
             }
 
-            string title = textParts.ElementAtOrDefault(0) ?? string.Empty;
-            string author = textParts.ElementAtOrDefault(1) ?? string.Empty;
-            string category = textParts.ElementAtOrDefault(2) ?? string.Empty;
+            // Usar acesso seguro por índice para compatibilidade C# 7.3
+            string title = textParts.Count > 0 ? textParts[0] : string.Empty;
+            string author = textParts.Count > 1 ? textParts[1] : string.Empty;
+            string category = textParts.Count > 2 ? textParts[2] : string.Empty;
 
             // If no stock found, attempt to guess from typical position (4th)
-            if (stockIndex == -1 && parts.Length >= 4 && int.TryParse(parts[3], out var guessedStock))
+            int guessedStock;
+            if (stockIndex == -1 && parts.Length >= 4 && int.TryParse(parts[3], out guessedStock))
             {
                 stockVal = guessedStock;
             }
@@ -259,7 +267,8 @@ namespace Forms_TakiLetra.Controls
         {
             var opt = new Options();
 
-            foreach (var a in (args ?? Array.Empty<string>()))
+            // Usar new string[0] para compatibilidade com C# 7.3
+            foreach (var a in (args ?? new string[0]))
             {
                 if (string.IsNullOrWhiteSpace(a)) continue;
                 var kv = a.Split(new[] { '=' }, 2);
@@ -268,12 +277,14 @@ namespace Forms_TakiLetra.Controls
                 string key = kv[0].Trim().ToLowerInvariant();
                 string val = kv.Length > 1 ? kv[1].Trim() : string.Empty;
 
-                if (key == "minstock" && int.TryParse(val, out var mi)) opt.MinStock = mi;
-                else if (key == "maxstock" && int.TryParse(val, out var ma)) opt.MaxStock = ma;
+                // Usar declarações explícitas para compatibilidade C# 7.3
+                int tempInt;
+                if (key == "minstock" && int.TryParse(val, out tempInt)) opt.MinStock = tempInt;
+                else if (key == "maxstock" && int.TryParse(val, out tempInt)) opt.MaxStock = tempInt;
                 else if (key == "category") opt.Category = val;
                 else if (key == "search") opt.Search = val;
                 else if (key == "sort") opt.Sort = val;
-                else if (key == "limit" && int.TryParse(val, out var lm)) opt.Limit = lm;
+                else if (key == "limit" && int.TryParse(val, out tempInt)) opt.Limit = tempInt;
             }
 
             return opt;

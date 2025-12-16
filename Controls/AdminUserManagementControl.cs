@@ -1,4 +1,6 @@
-using System;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -9,17 +11,19 @@ namespace Forms_TakiLetra.Controls
     public partial class AdminUserManagementControl : UserControl
     {
         public event EventHandler LogoutRequested;
+        public event EventHandler BookManagementRequested; // Adicionado evento ausente
 
         public AdminUserManagementControl()
         {
             InitializeComponent();
             LoadUsers();
             ApplyStyles();
+            AddBookManagementButton(); // Adicionar esta linha
         }
 
         private void ApplyStyles()
         {
-            this.BackColor = Color.FromArgb(240, 240, 240);
+            this.BackColor = Color.FromArgb(59, 2, 112);
             dataGridViewUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewUsers.MultiSelect = false;
             dataGridViewUsers.AllowUserToAddRows = false;
@@ -30,11 +34,11 @@ namespace Forms_TakiLetra.Controls
             {
                 btn.FlatStyle = FlatStyle.Flat;
                 btn.FlatAppearance.BorderSize = 0;
-                btn.BackColor = Color.FromArgb(70, 130, 180);
-                btn.ForeColor = Color.White;
+                btn.BackColor = Color.FromArgb(255, 255, 241);
+                btn.ForeColor = Color.FromArgb(233, 179, 251);
                 btn.Font = new Font("Segoe UI", 10, FontStyle.Bold);
             }
-            btnLogout.BackColor = Color.FromArgb(255, 87, 87);
+            btnLogout.BackColor = Color.FromArgb(111, 0, 255);
         }
 
         private void LoadUsers()
@@ -91,7 +95,7 @@ namespace Forms_TakiLetra.Controls
                 var selectedUser = (UserData)dataGridViewUsers.SelectedRows[0].DataBoundItem;
                 if (selectedUser.IsAdmin)
                 {
-                    MessageBox.Show("N�o � poss�vel remover o utilizador administrador.", "A��o Proibida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Não é possível remover o utilizador administrador.", "Ação Proibida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 if (MessageBox.Show($"Tem a certeza que deseja remover o utilizador {selectedUser.Username}?", "Confirmar", MessageBoxButtons.YesNo) == DialogResult.Yes)
@@ -107,6 +111,46 @@ namespace Forms_TakiLetra.Controls
         private void btnLogout_Click(object sender, EventArgs e)
         {
             LogoutRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        // Método para disparar evento de gestão de livros
+        private void btnBookManagement_Click(object sender, EventArgs e)
+        {
+            BookManagementRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void dataGridViewUsers_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void lblTitle_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AdminUserManagementControl_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AddBookManagementButton()
+        {
+            var btnBookManagement = new Button
+            {
+                Text = "📚 Gerir Produtos",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                Size = new Size(120, 35),
+                Location = new Point(200, 400), // Ajuste conforme necessário
+                BackColor = Color.FromArgb(59, 2, 112),
+                ForeColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+            btnBookManagement.FlatAppearance.BorderSize = 0;
+            btnBookManagement.Click += btnBookManagement_Click;
+            
+            this.Controls.Add(btnBookManagement);
         }
     }
 }

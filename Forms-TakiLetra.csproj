@@ -46,17 +46,41 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controls\AdminBookManagementControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AdminBookManagementControl.Designer.cs">
+      <DependentUpon>AdminBookManagementControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\AdminUserManagementControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\AdminUserManagementControl.Designer.cs">
       <DependentUpon>AdminUserManagementControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\AudioBooksControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\AudioBooksControl.Designer.cs">
+      <DependentUpon>AudioBooksControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\BookEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\BookEditForm.Designer.cs">
+      <DependentUpon>BookEditForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\books.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Controls\books.Designer.cs">
       <DependentUpon>books.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\EBooksControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\EBooksControl.Designer.cs">
+      <DependentUpon>EBooksControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\LoginPageControl.cs">
       <SubType>UserControl</SubType>
@@ -79,6 +103,10 @@
     <Compile Include="Controls\SignUpPageControl.Designer.cs">
       <DependentUpon>SignUpPageControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Controls\UserCategorySelectionControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\UserCategorySelectionControl.Designer.cs" />
     <Compile Include="Controls\UserEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -91,9 +119,16 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\BookEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Models\BookData.cs" />
     <Compile Include="Models\UserData.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Controls\AdminUserManagementControl.resx">
+      <DependentUpon>AdminUserManagementControl.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Controls\books.resx">
       <DependentUpon>books.cs</DependentUpon>
     </EmbeddedResource>
